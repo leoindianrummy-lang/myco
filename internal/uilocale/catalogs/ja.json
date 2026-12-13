@@ -4353,5 +4353,7 @@
   "Write down how this is done. Instructions and text files only: no scripts, installers or keys.": "このやり方を書いてください。説明とテキストファイルのみで、スクリプト・インストーラー・キーは入れられません。",
   "Write what it is for and how to do it.": "何に使うかとやり方を書いてください。",
   "Written by {0} in the myco App": "{0} が myco App で作成",
-  "Written in the myco App": "myco App で作成"
+  "Written in the myco App": "myco App で作成",
+  "Jump to it": "そこへ移動",
+  "Your message from {0}:": "{0} に送ったメッセージ："
 }

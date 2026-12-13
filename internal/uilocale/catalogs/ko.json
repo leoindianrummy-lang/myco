@@ -4353,5 +4353,7 @@
   "Write down how this is done. Instructions and text files only: no scripts, installers or keys.": "이 일을 어떻게 하는지 적으세요. 설명과 텍스트 파일만 넣을 수 있고 스크립트, 설치 명령, 키는 넣을 수 없습니다.",
   "Write what it is for and how to do it.": "용도와 방법을 적으세요.",
   "Written by {0} in the myco App": "{0}이(가) myco App에서 작성",
-  "Written in the myco App": "myco App에서 작성"
+  "Written in the myco App": "myco App에서 작성",
+  "Jump to it": "거기로 이동",
+  "Your message from {0}:": "{0}에 보낸 메시지:"
 }

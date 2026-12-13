@@ -1688,10 +1688,14 @@ export function ConversationDetail({ target, rows, now, onBack, onNewConversatio
     if (i >= 0 && !shown.slice(i + 1).some((m) => m.type !== "progress")) return null;
     const stuck = isStuck(openTask);
     // (stuck: its own line, with stop and resend, is under the task)
+    // Which message it is about: the foot sits far below it, so a bare
+    // "not opened yet" would not say whose.
+    const receipt = !stuck && !runnerQueueText(rowOf(openTask.to)?.st.agent, openTask.id) ? receiptOf(openTask)?.text : undefined;
     const text = stuck ? L("它手上那件可能卡住了，没在动", "The task it is on may be stuck; nothing is moving")
-      : runnerQueueText(rowOf(openTask.to)?.st.agent, openTask.id) || receiptOf(openTask)?.text
+      : runnerQueueText(rowOf(openTask.to)?.st.agent, openTask.id) || receipt
         || L("还在做之前那件，暂时没有新动静", "Still on the earlier task, nothing new to show yet");
-    return { stuck, text, shownHere: i >= 0 };
+    const which = receipt ? L(E`你 ${clockTime(openTask.created_at)} 发的那条：`, E`Your message from ${clockTime(openTask.created_at)}:`) : "";
+    return { stuck, text, which, shownHere: i >= 0 };
   })();
 
   // Messages under the run at work (tasks it handed out, your supplements):
@@ -3212,14 +3216,12 @@ export function ConversationDetail({ target, rows, now, onBack, onNewConversatio
               </div>
             )}
             {idleFoot && openTask && (
-              <div className={cn("conv-stuck", !idleFoot.stuck && "is-left-open")} data-testid="open-task-foot">
+              <div className={cn("conv-stuck conv-stuck-foot", !idleFoot.stuck && "is-left-open")} data-testid="open-task-foot">
                 <span className={cn("dot", idleFoot.stuck ? "pending" : "idle")} aria-hidden />
-                <span className="conv-stuck-text">{idleFoot.text}</span>
+                <span className="conv-stuck-text">{idleFoot.which && <><span className="conv-stuck-which">{idleFoot.which}</span>{idleFoot.which.endsWith("：") ? "" : " "}</>}{idleFoot.text}</span>
                 {idleFoot.shownHere && (
-                  <span className="conv-stuck-actions">
-                    <button type="button" className="conv-steer-btn" onClick={() => jumpTo(openTask.id)}
-                      title={L("跳到它手上那条任务", "Jump to the task it is on")}>{L("看那条", "Show it")}</button>
-                  </span>
+                  <button type="button" className="conv-stuck-jump" onClick={() => jumpTo(openTask.id)}
+                    title={L("跳到它手上那条任务", "Jump to the task it is on")}>{L("跳过去", "Jump to it")}<ArrowUp aria-hidden /></button>
                 )}
               </div>
             )}

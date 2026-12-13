@@ -7686,6 +7686,34 @@ body.is-resizing {
   min-width: 0;
   overflow-wrap: anywhere;
 }
+.conv-stuck-foot .conv-stuck-text {
+  flex: 0 1 auto;
+}
+.conv-stuck-which {
+  color: var(--fg-2);
+}
+/* A quiet link right after the words (not a pill at the far edge): back up
+   to the message the line is about. */
+.conv-stuck-jump {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  flex: none;
+  padding: 0 2px;
+  border: 0;
+  background: none;
+  color: var(--accent);
+  font: inherit;
+  cursor: pointer;
+}
+.conv-stuck-jump svg {
+  width: 12px;
+  height: 12px;
+}
+.conv-stuck-jump:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
 .conv-stuck-actions {
   display: flex;
   align-items: center;

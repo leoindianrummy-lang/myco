@@ -4541,7 +4541,11 @@ async function runMatrix(browser, size, scheme) {
       if (!footBelow) throw new Error("底部那行应在补充的话下面");
       await settle(page, 200);
       await shot(page, size, scheme, "conversation-open-task-foot");
-      await foot.getByRole("button", { name: "看那条" }).click();
+      // It says which message it is about, and the way back sits right after the words.
+      await foot.getByText(/^你 \d\d:\d\d 发的那条：$/).waitFor({ timeout: 5_000 });
+      const gap = await foot.evaluate((f) => f.querySelector(".conv-stuck-jump").getBoundingClientRect().left - f.querySelector(".conv-stuck-text").getBoundingClientRect().right);
+      if (gap > 16) throw new Error(`「跳过去」应紧跟在文字后面，实际隔了 ${Math.round(gap)}px`);
+      await foot.getByRole("button", { name: "跳过去" }).click();
       await page.locator(".conv-detail .is-flash", { hasText: "不在收件箱的时候发一条" }).waitFor({ timeout: 5_000 });
       await page.locator(".conv-detail .conv-send.is-stop").click().catch(() => undefined);
       await noRound(page);
